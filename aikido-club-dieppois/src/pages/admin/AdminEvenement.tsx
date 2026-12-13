@@ -145,7 +145,7 @@ export default function AdminEvenement() {
   const plan = draft ? planLayout(draft.sections, draft.photos) : null;
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10 text-[var(--color-text)]">
+    <section className="mx-auto max-w-5xl space-y-6 p-6 pb-10 min-h-screen text-[var(--color-text)]">
       <header className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-neutral-500">Administration</p>
@@ -333,6 +333,6 @@ export default function AdminEvenement() {
       </div>
 
       {pick && <MediaPicker open /*multiple={pick === "photos"}*/ onClose={() => setPick(null)} onSelect={handlePick} />}
-    </main>
+    </section>
   );
 }

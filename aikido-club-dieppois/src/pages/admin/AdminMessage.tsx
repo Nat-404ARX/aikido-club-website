@@ -148,7 +148,7 @@ export default function Message() {
   }
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-5xl space-y-6 p-6 pb-10 min-h-screen">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm text-neutral-500">Administration</p>

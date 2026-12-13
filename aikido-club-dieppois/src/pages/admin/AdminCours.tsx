@@ -141,14 +141,14 @@ export default function AdminCours() {
   if (state === "loading") return <main className="mx-auto max-w-4xl p-6"><div className="h-64 animate-pulse rounded-xl bg-neutral-100" /></main>;
   if (state === "error" || !rows)
     return (
-      <main className="mx-auto max-w-4xl p-6 text-center">
+      <section className="mx-auto max-w-5xl p-6 text-center">
         <p className="font-medium text-neutral-900">Impossible de charger les cours.</p>
         <button type="button" onClick={load} className={`${ghost} mt-4`}>Réessayer</button>
-      </main>
+      </section>
     );
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-6 pb-10">
+    <section className="mx-auto max-w-5xl space-y-6 p-6 pb-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-900">Cours et horaires</h1>
@@ -313,6 +313,6 @@ export default function AdminCours() {
       </div>
 
       {pickFor && <MediaPicker open onClose={() => setPickFor(null)} onSelect={handlePick} />}
-    </main>
+    </section>
   );
 }
