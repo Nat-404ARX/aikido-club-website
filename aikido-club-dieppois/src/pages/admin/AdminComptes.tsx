@@ -134,7 +134,7 @@ export default function AdminComptes() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-[#f5f3ee] px-5 py-8 text-neutral-900 md:px-10">
+    <section className="mx-auto max-w-5xl space-y-6 p-6 pb-10 min-h-screen text-neutral-900">
       <div className="mx-auto max-w-6xl space-y-8">
         <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -356,7 +356,7 @@ export default function AdminComptes() {
           )}
         </section>
       </div>
-    </main>
+    </section>
   );
 }
 

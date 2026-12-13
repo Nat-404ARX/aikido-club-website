@@ -188,7 +188,7 @@ export default function AdminDashboard() {
   const dateLabel = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
-    <main className="mx-auto max-w-7xl space-y-8 p-6 pb-12">
+    <section className="mx-auto max-w-5xl space-y-6 p-6 pb-10 min-h-screen">
       {/* ============ EN-TÊTE ============ */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -433,6 +433,6 @@ export default function AdminDashboard() {
           </div>
         </div>
       )}
-    </main>
+    </section>
   );
 }
