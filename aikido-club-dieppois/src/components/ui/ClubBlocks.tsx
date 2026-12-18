@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import TeachersCarousel from "./TeachersCarousel.tsx";
 import { useInView } from "./Motion.tsx";
 import type {
   ClubBlock, ClubImage, ImagesBlock, QuoteBlock, StatsBlock, TextBlock, TimelineBlock,
@@ -165,5 +166,6 @@ export function BlockView({ block, onOpen }: { block: ClubBlock; onOpen: OpenIma
     case "timeline": return <TimelineView block={block} />;
     case "stats": return <StatsView block={block} />;
     case "quote": return <QuoteView block={block} />;
+    case "teachers": return <TeachersCarousel />;
   }
 }

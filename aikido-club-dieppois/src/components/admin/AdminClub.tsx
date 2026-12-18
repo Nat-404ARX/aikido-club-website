@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDown, ArrowUp, ChevronDown, Eye, ImagePlus, Loader2, Plus, Save, Trash2, X,
+  ArrowDown, ArrowUp, ChevronDown, Eye, ImagePlus, Loader2, Plus, Save, Trash2, X, Users
 } from "lucide-react";
 import MediaPicker from "./MediaPicker.tsx";
 import { toUrls } from "../../lib/mediaPick.ts";
@@ -131,6 +131,31 @@ function BlockEditor({ block, onChange, onPickImages }: { block: ClubBlock; onCh
         <div className="space-y-3">
           <textarea className={input} rows={3} placeholder="Citation" value={block.text} onChange={(e) => onChange({ ...block, text: e.target.value })} />
           <input className={input} placeholder="Auteur (facultatif)" value={block.author} onChange={(e) => onChange({ ...block, author: e.target.value })} />
+        </div>
+      );
+
+    case "teachers":
+      return (
+        <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-4">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-lg bg-neutral-200">
+              <Users className="size-5 text-neutral-700" />
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-neutral-900">
+                Carrousel des professeurs
+              </p>
+              <p className="text-xs text-neutral-500">
+                Affichage automatique des professeurs enregistrés.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-neutral-500">
+            Les portraits, noms, rôles et descriptions sont récupérés
+            automatiquement. Aucune configuration supplémentaire n'est nécessaire.
+          </p>
         </div>
       );
   }

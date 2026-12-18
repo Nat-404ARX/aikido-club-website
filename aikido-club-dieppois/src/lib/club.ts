@@ -9,7 +9,10 @@ export type TimelineBlock = Base & { type: "timeline"; items: TimelineItem[] };
 export type StatItem = { id: string; value: string; label: string };
 export type StatsBlock = Base & { type: "stats"; items: StatItem[] };
 export type QuoteBlock = Base & { type: "quote"; text: string; author: string };
-export type ClubBlock = TextBlock | ImagesBlock | TimelineBlock | StatsBlock | QuoteBlock;
+export type TeachersBlock = Base & {
+  type: "teachers";
+};
+export type ClubBlock = TextBlock | ImagesBlock | TimelineBlock | StatsBlock | QuoteBlock | TeachersBlock;;
 export type BlockType = ClubBlock["type"];
 
 export type ClubSection = {
@@ -36,6 +39,7 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   timeline: "Chronologie",
   stats: "Chiffres clés",
   quote: "Citation",
+  teachers: "Professeurs",
 };
 
 
@@ -75,6 +79,7 @@ export function newBlock(type: BlockType): ClubBlock {
     case "timeline": return { id, type, items: [{ id: newId(), year: "", title: "", text: "" }] };
     case "stats": return { id, type, items: [{ id: newId(), value: "", label: "" }] };
     case "quote": return { id, type, text: "", author: "" };
+    case "teachers": return { id, type };
   }
 }
 
