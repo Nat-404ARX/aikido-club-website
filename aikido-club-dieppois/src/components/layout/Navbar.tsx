@@ -2,27 +2,18 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEventNavLinks } from "../../services/eventsService.ts"
 import { useTranslation } from "react-i18next";
+import { useClubInformation } from "../../hooks/useClubInformation.tsx"
 
 import LanguageSwitcher from "../ui/LanguageSwitcher";
+
+import Facebook from "/assets/icons/media/facebook.png";
+import Instagram from "/assets/icons/media/instagram.png";
 
 import {
   Menu,
   X,
   ChevronDown,
 } from "lucide-react";
-
-const socialLinks = [
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/aikidodieppe",
-    icon: "facebook",
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/aikidoclubdieppois/", 
-    icon: "instagram",
-  },
-];
 
 const mainLinks = [
   { to: "/club", labelKey: "nav.club" },
@@ -36,6 +27,20 @@ const mainLinks = [
 
 function SocialLinks() {
   const { t } = useTranslation();
+  const { club } = useClubInformation();
+
+  const socialLinks = [
+    {
+      key: "facebook",
+      name: club.facebook,
+      href: club.facebook,
+    },
+    {
+      key: "instagram",
+      name: club.instagram,
+      href: club.instagram,
+    },
+  ];
 
   return (
     <div className="flex items-center gap-2">
@@ -49,8 +54,8 @@ function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={t("nav.social", { name: social.name })}
             className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-2"
-          >
-            {social.icon === "facebook" ? (
+          > 
+            {social.key === "facebook" ? (
               <svg
                 viewBox="0 0 24 24"
                 className="size-5"
@@ -73,6 +78,7 @@ function SocialLinks() {
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
             )}
+              
           </a>
         ))}
     </div>
@@ -173,7 +179,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-neutral-950/10 text-neutral-900 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         {/* Logo */}
         <Link
